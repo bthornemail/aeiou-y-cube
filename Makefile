@@ -9,7 +9,7 @@ CFLAGS := -O2 -Wall -Wextra -std=c11
 COQ_SRCS := $(wildcard coq/*.v)
 COQ_VOS  := $(COQ_SRCS:.v=.vo)
 
-.PHONY: all coq test-js test-c test-scripts test-ui check play anim clean
+.PHONY: all coq test-js test-c test-scripts test-ui check play anim node clean
 
 all: coq test-c
 
@@ -26,6 +26,10 @@ test-c:
 		$(CC) $(CFLAGS) src/prove.c -o /tmp/aeiou_prove && /tmp/aeiou_prove; \
 	fi
 	$(CC) $(CFLAGS) src/tetra-gnomon-anim.c -lm -o /tmp/tetra-gnomon-anim && /tmp/tetra-gnomon-anim --once
+	$(CC) $(CFLAGS) src/tetra-node.c -o /tmp/tetra-node && /tmp/tetra-node --self-test
+
+node:
+	$(CC) $(CFLAGS) src/tetra-node.c -o /tmp/tetra-node && /tmp/tetra-node
 
 anim:
 	$(CC) $(CFLAGS) src/tetra-gnomon-anim.c -lm -o /tmp/tetra-gnomon-anim && /tmp/tetra-gnomon-anim
