@@ -2,14 +2,14 @@ digraph organon_study {
   rankdir=TB;
   fontname="Georgia";
   fontsize=12;
-  pad=0.4;
-  nodesep=0.55;
-  ranksep=0.75;
-  node [shape=box, style="rounded,filled", fontname="Georgia", fontsize=10, color="#3A3A3A"];
-  edge [fontname="Georgia", fontsize=9, color="#555555"];
+  pad=0.45;
+  nodesep=0.35;
+  ranksep=0.65;
+  node [shape=box, style="rounded,filled", fontname="Georgia", fontsize=9, color="#3A3A3A"];
+  edge [fontname="Georgia", fontsize=8, color="#555555"];
 
   subgraph cluster_basis {
-    label="Cube Basis (Discover Module Seed)";
+    label="Rooted Sapling Basis (Seed 0x1681 -> K16 0x001D -> AEIO{Y|U})";
     style="rounded,dashed";
     color="#777777";
     fillcolor="#F7F5F0";
@@ -18,63 +18,210 @@ digraph organon_study {
     kernel [label="Kernel K16 (0x001D)\n8-step return cycle", fillcolor="#EFECE4"];
     polar  [label="AEIO{Y|U} / CUBE\nY (lazy) <-> U/Z (greedy)", fillcolor="#EFECE4"];
     seed -> kernel [label="step"];
-    kernel -> polar [label="refract"];
+    kernel -> polar [label="branch"];
   }
 
-  subgraph cluster_organon {
-    label="Six Faces, Six Books of Aristotle's Organon";
+  subgraph cluster_U {
+    label="[U] Book I: Categories (Kategoriai)";
     style="rounded";
-    color="#4A5568";
-    fillcolor="#FAFAFA";
+    color="#4A6FA5";
+    fillcolor="#F5F8FC";
 
-    U [label="[U] Categories\n(Kategoriai)\n10 modes of naming:\nsubstance, quantity, quality,\nrelation, place, time, posture,\nhaving, acting, being acted on", fillcolor="#E6EEF8"];
-    L [label="[L] On Interpretation\n(Peri Hermeneias)\nNoun, verb, tense;\naffirmation, denial,\ncontradiction & modality", fillcolor="#E8F3EA"];
-    F [label="[F] Prior Analytics\n(Analytika Protera)\nSyllogistic figures,\nmiddle term (meson),\nvalid form apart from matter", fillcolor="#FFF7E0"];
-    R [label="[R] Posterior Analytics\n(Analytika Hystera)\nDemonstration, first principles,\nprior in nature vs. prior to us", fillcolor="#FBEAE5"];
-    B [label="[B] Topics\n(Topika)\nDialectic, shared places (topoi),\ndefinition, genus, property,\naccident", fillcolor="#F1EBF8"];
-    D [label="[D] Sophistical Refutations\n(Sophistikoi Elenchoi)\nEquivocation, amphiboly,\nshifts of sense across context", fillcolor="#ECEFF1"];
+    U [label="[U] Categories\nPredication prior to proposition", fillcolor="#DCE7F6"];
 
-    U -> L [label="terms enter speech"];
-    L -> F [label="statements form figures"];
-    F -> R [label="form meets first ground"];
-    R -> B [label="tested in dialogue"];
-    B -> D [label="guards against drift"];
-    D -> U [label="re-names cleanly", style=dashed];
+    U_pre [label="Pre-predicative Relations\n(Ch. 1-3)", fillcolor="#E6EEF8"];
+    U_pre_hom [label="Homonymy\nSame name, different account"];
+    U_pre_syn [label="Synonymy\nSame name, same account"];
+    U_pre_par [label="Paronymy\nDerived name (grammar -> grammarian)"];
+    U_pre -> {U_pre_hom U_pre_syn U_pre_par};
+
+    U_sub [label="Primary & Secondary Substance\n(Ch. 5)", fillcolor="#E6EEF8"];
+    U_sub_pri [label="Primary Ousia\nThis individual thing"];
+    U_sub_sec [label="Secondary Ousia\nSpecies & genus"];
+    U_sub_inh [label="Said-of vs. In-a-subject\nEssential vs. accidental"];
+    U_sub -> {U_sub_pri U_sub_sec U_sub_inh};
+
+    U_ten [label="Ten Categories\n(Ch. 4, 6-9)", fillcolor="#E6EEF8"];
+    U_c1  [label="1. Substance (ousia)\nman, horse, tree"];
+    U_c2  [label="2. Quantity (poson)\ntwo cubits, discrete/continuous"];
+    U_c3  [label="3. Quality (poion)\nhabit, capacity, color, shape"];
+    U_c4  [label="4. Relation (pros ti)\ndouble, half, master, learner"];
+    U_c5  [label="5. Place (pou)\nin the Lyceum, in the market"];
+    U_c6  [label="6. Time (pote)\nyesterday, next year"];
+    U_c7  [label="7. Posture (keisthai)\nlying, sitting"];
+    U_c8  [label="8. Having (echein)\nshod, armed, clothed"];
+    U_c9  [label="9. Acting (poiein)\ncutting, burning, speaking"];
+    U_c10 [label="10. Being acted on (paschein)\nbeing cut, warmed, heard"];
+    U_ten -> {U_c1 U_c2 U_c3 U_c4 U_c5 U_c6 U_c7 U_c8 U_c9 U_c10};
+
+    U_post [label="Post-predicaments\n(Ch. 10-15)", fillcolor="#E6EEF8"];
+    U_post_opp [label="Four Opposites\nrelatives, contraries,\nprivation/possession, yes/no"];
+    U_post_pri [label="Modes of Priority\ntime, nature, order, value"];
+    U_post_mot [label="Six Kinds of Change\ngeneration, destruction, growth,\ndiminution, alteration, locomotion"];
+    U_post -> {U_post_opp U_post_pri U_post_mot};
+
+    U -> {U_pre U_sub U_ten U_post};
   }
 
-  subgraph cluster_causes {
-    label="Four Causes (Explanatory Refraction)";
-    style="rounded,dotted";
-    color="#8B6F47";
-    fillcolor="#FCF9F2";
+  subgraph cluster_L {
+    label="[L] Book II: On Interpretation (Peri Hermeneias)";
+    style="rounded";
+    color="#4E7A56";
+    fillcolor="#F4F9F5";
 
-    c_mat  [label="Material\n(hyle)\nBreath, glyph, UTF-8 byte", fillcolor="#F5EFE2"];
-    c_form [label="Formal\n(eidos / morphe)\nRoot, affix order, ratio", fillcolor="#F5EFE2"];
-    c_eff  [label="Efficient\n(kinoun)\nSpeaker, turn, stroke", fillcolor="#F5EFE2"];
-    c_fin  [label="Final\n(telos)\nClarity between listeners", fillcolor="#F5EFE2"];
+    L [label="[L] On Interpretation\nJoining & parting in speech", fillcolor="#DCEEE0"];
+
+    L_parts [label="Vocal Signs & Parts\n(Ch. 1-4)", fillcolor="#E8F3EA"];
+    L_sym  [label="Soul-Affection -> Voice -> Script\nConventional signs of shared things"];
+    L_name [label="Name (onoma)\nSignificant without time"];
+    L_verb [label="Verb (rhema)\nConsignifies time & predication"];
+    L_parts -> {L_sym L_name L_verb};
+
+    L_sq [label="Square of Opposition\n(Ch. 6-8)", fillcolor="#E8F3EA"];
+    L_uni [label="Universal (A / E)\nEvery S is P / No S is P"];
+    L_par [label="Particular (I / O)\nSome S is P / Some S is not P"];
+    L_con [label="Contradictory Pairs\nCannot both hold or both fail"];
+    L_sq -> {L_uni L_par L_con};
+
+    L_mod [label="Time & Modality\n(Ch. 9, 12-13)", fillcolor="#E8F3EA"];
+    L_sea [label="Future Contingents\nTomorrow's sea-battle"];
+    L_nec [label="Necessary & Impossible\nHolds always / never"];
+    L_pos [label="Possible & Contingent\nCapable of being or not being"];
+    L_mod -> {L_sea L_nec L_pos};
+
+    L -> {L_parts L_sq L_mod};
+  }
+
+  subgraph cluster_F {
+    label="[F] Book III: Prior Analytics (Analytika Protera)";
+    style="rounded";
+    color="#9A7B2C";
+    fillcolor="#FCF9F0";
+
+    F [label="[F] Prior Analytics\nSyllogistic form & middle term", fillcolor="#F8EBC6"];
+
+    F_conv [label="Conversion Rules\n(I.2-3)", fillcolor="#FFF7E0"];
+    F_e [label="E-conversion\nNo A is B -> No B is A"];
+    F_i [label="I-conversion\nSome A is B -> Some B is A"];
+    F_a [label="A-conversion (accidental)\nEvery A is B -> Some B is A"];
+    F_conv -> {F_e F_i F_a};
+
+    F_fig [label="Three Figures\n(I.4-6)", fillcolor="#FFF7E0"];
+    F_f1 [label="Figure I (M-P, S-M)\nBarbara, Celarent, Darii, Ferio"];
+    F_f2 [label="Figure II (P-M, S-M)\nCesare, Camestres, Festino, Baroco"];
+    F_f3 [label="Figure III (M-P, M-S)\nDarapti, Disamis, Datisi, Bocardo"];
+    F_fig -> {F_f1 F_f2 F_f3};
+
+    F_red [label="Reduction & Proof\n(I.7, I.23)", fillcolor="#FFF7E0"];
+    F_dir [label="Direct Reduction\nBy conversion & premise swap"];
+    F_imp [label="Reductio ad Impossibile\nAssume contradictory of conclusion"];
+    F_ekt [label="Ekthesis\nSetting out a single witness"];
+    F_red -> {F_dir F_imp F_ekt};
+
+    F -> {F_conv F_fig F_red};
+  }
+
+  subgraph cluster_R {
+    label="[R] Book IV: Posterior Analytics (Analytika Hystera)";
+    style="rounded";
+    color="#9E5647";
+    fillcolor="#FCF5F3";
+
+    R [label="[R] Posterior Analytics\nDemonstration & first grounds", fillcolor="#F5DBD4"];
+
+    R_pri [label="Starting Points\n(I.2, I.10)", fillcolor="#FBEAE5"];
+    R_ax  [label="Common Axioms\nShared across genera"];
+    R_hyp [label="Hypotheses\nAssumed existence of subject"];
+    R_def [label="Definitions\nAccount of what a thing is"];
+    R_pri -> {R_ax R_hyp R_def};
+
+    R_q4 [label="Four Questions\n(II.1-2)", fillcolor="#FBEAE5"];
+    R_hoti  [label="That it is (to hoti)\nObserved fact"];
+    R_dioti [label="Why it is (to dioti)\nMiddle term as cause"];
+    R_eiest [label="If it is / What it is\nExistence & essence"];
+    R_q4 -> {R_hoti R_dioti R_eiest};
+
+    R_nous [label="Grasping First Principles\n(II.19)", fillcolor="#FBEAE5"];
+    R_perc [label="Perception & Memory\nRepeated singular encounters"];
+    R_ind  [label="Induction (epagoge)\nStabilizing the universal"];
+    R_int  [label="Comprehension (nous)\nImmediate grasp of archai"];
+    R_nous -> {R_perc R_ind R_int};
+
+    R -> {R_pri R_q4 R_nous};
+  }
+
+  subgraph cluster_B {
+    label="[B] Book V: Topics (Topika)";
+    style="rounded";
+    color="#6F568C";
+    fillcolor="#F8F5FC";
+
+    B [label="[B] Topics\nDialectic & shared places (topoi)", fillcolor="#E8DDF5"];
+
+    B_pred [label="Four Predicables\n(I.4-5)", fillcolor="#F1EBF8"];
+    B_p1 [label="Definition (horos)\nConvertible & essential"];
+    B_p2 [label="Property (idion)\nConvertible, non-essential"];
+    B_p3 [label="Genus (genos)\nEssential, wider than species"];
+    B_p4 [label="Accident (symbebekos)\nMay belong or not belong"];
+    B_pred -> {B_p1 B_p2 B_p3 B_p4};
+
+    B_tools [label="Four Dialectical Instruments\n(I.13-18)", fillcolor="#F1EBF8"];
+    B_t1 [label="Securing Premises\nEndoxa & reputable views"];
+    B_t2 [label="Distinguishing Senses\nTesting multi-meaning words"];
+    B_t3 [label="Finding Differences & Likeness\nAcross distant genera"];
+    B_tools -> {B_t1 B_t2 B_t3};
+
+    B -> {B_pred B_tools};
+  }
+
+  subgraph cluster_D {
+    label="[D] Book VI: Sophistical Refutations (Sophistikoi Elenchoi)";
+    style="rounded";
+    color="#546E7A";
+    fillcolor="#F5F7F8";
+
+    D [label="[D] Sophistical Refutations\nGuarding against verbal drift", fillcolor="#DCE3E7"];
+
+    D_in [label="In Language (para ten lexin)\n(Ch. 4)", fillcolor="#ECEFF1"];
+    D_in1 [label="Equivocation & Amphiboly\nWord vs. syntax ambiguity"];
+    D_in2 [label="Composition & Division\nGrouping vs. splitting clauses"];
+    D_in3 [label="Accent & Figure of Speech\nProsody & grammatical disguise"];
+    D_in -> {D_in1 D_in2 D_in3};
+
+    D_out [label="Outside Language (exo tes lexeos)\n(Ch. 5)", fillcolor="#ECEFF1"];
+    D_out1 [label="Accident & Secundum Quid\nQualified vs. unqualified claim"];
+    D_out2 [label="Ignoratio Elenchi & Petitio\nMissing point / begging question"];
+    D_out3 [label="Consequent, False Cause, Many Qs\nReversing arrow or bundling asks"];
+    D_out -> {D_out1 D_out2 D_out3};
+
+    D -> {D_in D_out};
   }
 
   subgraph cluster_inheritance {
-    label="Linguistic & Literary Inheritance";
+    label="Four Causes & Linguistic / Literary Inheritance";
     style="rounded,dashed";
     color="#5F7A61";
     fillcolor="#F4F8F4";
 
-    inh_lex  [label="Lexical Roots & Cognates\nConsonantal stems,\ncircumfixes, vowel shifts", fillcolor="#E4EFE5"];
-    inh_trad [label="Translation Lineage\nGreek -> Syriac / Arabic\n-> Latin -> vernaculars", fillcolor="#E4EFE5"];
-    inh_poet [label="Poetic & Literary Echo\nCadence, metaphor, parallel,\nrecurrent motif", fillcolor="#E4EFE5"];
-    inh_lex -> inh_trad [label="carried across scripts"];
-    inh_trad -> inh_poet [label="reshaped in verse & prose"];
-    inh_poet -> inh_lex [label="coins living usage", style=dashed];
+    inh [label="Refraction & Inheritance\nContinuous discover branch", fillcolor="#DCEBDD"];
+
+    inh_c [label="Four Explanatory Causes", fillcolor="#E4EFE5"];
+    inh_c1 [label="Material (hyle)\nbreath, glyph, UTF-8 byte"];
+    inh_c2 [label="Formal (eidos)\nroot, affix slot, ratio"];
+    inh_c3 [label="Efficient & Final\nspeaker stroke -> shared clarity"];
+    inh_c -> {inh_c1 inh_c2 inh_c3};
+
+    inh_l [label="Script & Translation Lineage", fillcolor="#E4EFE5"];
+    inh_l1 [label="Consonantal Stems\nSemitic pointing & circumfix"];
+    inh_l2 [label="Translation Bridges\nGreek -> Syriac/Arabic -> Latin"];
+    inh_l3 [label="Poetic Echo & Cadence\nmeter, parallel, motif"];
+    inh_l -> {inh_l1 inh_l2 inh_l3};
+
+    inh -> {inh_c inh_l};
   }
 
-  polar -> U [label="opens naming"];
-  U -> c_mat;
-  F -> c_form;
-  L -> c_eff;
-  R -> c_fin;
-
-  c_form -> inh_lex [label="preserves pattern"];
-  B -> inh_trad [label="compares topoi"];
-  D -> inh_poet [label="hears double sense"];
+  polar -> {U L F R B D} [label="face"];
+  U -> L -> F -> R -> B -> D [style=bold, color="#4A5568"];
+  D -> U [style=dashed, color="#4A5568", label="re-name"];
+  {F R B D} -> inh [style=dotted, label="refract"];
 }
