@@ -27,6 +27,7 @@ test-c:
 	fi
 	$(CC) $(CFLAGS) src/tetra-gnomon-anim.c -lm -o /tmp/tetra-gnomon-anim && /tmp/tetra-gnomon-anim --once
 	$(CC) $(CFLAGS) src/tetra-node.c -o /tmp/tetra-node && /tmp/tetra-node --self-test
+	$(CC) $(CFLAGS) -Isrc src/test-nrr.c -o /tmp/test-nrr && /tmp/test-nrr
 
 node:
 	$(CC) $(CFLAGS) src/tetra-node.c -o /tmp/tetra-node && /tmp/tetra-node
