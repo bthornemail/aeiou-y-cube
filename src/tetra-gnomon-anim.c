@@ -1,3 +1,4 @@
+#define _POSIX_C_SOURCE 200809L
 /*
  * TETRA-GNOMON-ANIM — GNOMON 8-Step Cycle Animation (Terminal)
  *
