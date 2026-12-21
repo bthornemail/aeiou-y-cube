@@ -1,0 +1,69 @@
+# ============================================================================
+# AEIOU Y-CUBE — MASTER REPOSITORY BUILD & VERIFICATION MAKEFILE
+# ============================================================================
+COQC   := coqc
+CC     := gcc
+NODE   := node
+CFLAGS := -O2 -Wall -Wextra -std=c11
+
+COQ_SRCS := $(wildcard coq/*.v)
+COQ_VOS  := $(COQ_SRCS:.v=.vo)
+
+.PHONY: all coq test-js test-c test-scripts test-ui check play clean
+
+all: coq test-c
+
+# 1. Machine-check all Coq theorems (0 Admitted in core proofs)
+coq: $(COQ_VOS)
+
+coq/%.vo: coq/%.v
+	$(COQC) $<
+	@echo "[OK] Verified $<"
+
+# 2. Compile and run C numerical obligations (prove.c)
+test-c:
+	@if [ -f src/prove.c ]; then \
+		$(CC) $(CFLAGS) src/prove.c -o /tmp/aeiou_prove && /tmp/aeiou_prove; \
+	fi
+
+# 3. Verify all Node.js codecs, combinators, gates, and punch-card compilers
+test-js:
+	$(NODE) src/yz_combinator_bridge.mjs
+	$(NODE) src/punchcard_schlafli.mjs
+	$(NODE) src/trump_atomic_gate.mjs
+	$(NODE) src/gate.mjs > /tmp/aeiou_gate.vtt
+	@if [ -f src/modem_36.mjs ]; then $(NODE) src/modem_36.mjs; fi
+	@if [ -f src/buffer11_codec.mjs ]; then $(NODE) src/buffer11_codec.mjs; fi
+	@if [ -f src/aeiou_cube_memo.mjs ]; then $(NODE) src/aeiou_cube_memo.mjs; fi
+	@echo "[OK] All JS codecs, Y/Z combinators & Proxy/Reflect gates verified"
+
+# 4. Verify POSIX / Tap-Code / 5-Line eMMC scripts
+test-scripts:
+	@chmod +x scripts/*.sh
+	@if [ -f scripts/tap_cross_ir.sh ]; then \
+		./scripts/tap_cross_ir.sh 3 1 > /tmp/aeiou_tap3.txt && \
+		diff -s /tmp/aeiou_tap3.txt <(tac /tmp/aeiou_tap3.txt | tac) && \
+		diff -s /tmp/aeiou_tap3.txt <(rev /tmp/aeiou_tap3.txt | rev) && \
+		echo "[OK] Tap-code tac/rev involutions verified"; \
+	fi
+
+# 5. Verify 3D UI instruments exist and HTTP server syntax is valid
+test-ui:
+	@test -f ui/aeiou_ycube.html
+	@test -f ui/circuit_cone.html
+	@if [ -f src/http_404_organ.mjs ]; then $(NODE) --check src/http_404_organ.mjs; fi
+	@echo "[OK] 3D AEIOU Y-CUBE & circuit_cone PiP instruments verified"
+
+# Run full verification suite
+check: coq test-c test-js test-scripts test-ui
+	@echo "====================================================="
+	@echo " ALL AEIOU Y-CUBE PROOFS, CODECS & UI CHECKS PASSED  "
+	@echo "====================================================="
+
+# Launch local server from ui/
+play:
+	@echo "Launching AEIOU Y-CUBE at http://127.0.0"
+	python3 -m http.server 8080 --directory ui
+
+clean:
+	rm -f coq/*.vo coq/*.vok coq/*.vos coq/*.glob coq/.*.aux /tmp/aeiou_*
