@@ -9,7 +9,7 @@ CFLAGS := -O2 -Wall -Wextra -std=c11
 COQ_SRCS := $(wildcard coq/*.v)
 COQ_VOS  := $(COQ_SRCS:.v=.vo)
 
-.PHONY: all coq test-js test-c test-scripts test-ui check play clean
+.PHONY: all coq test-js test-c test-scripts test-ui check play anim clean
 
 all: coq test-c
 
@@ -25,6 +25,10 @@ test-c:
 	@if [ -f src/prove.c ]; then \
 		$(CC) $(CFLAGS) src/prove.c -o /tmp/aeiou_prove && /tmp/aeiou_prove; \
 	fi
+	$(CC) $(CFLAGS) src/tetra-gnomon-anim.c -lm -o /tmp/tetra-gnomon-anim && /tmp/tetra-gnomon-anim --once
+
+anim:
+	$(CC) $(CFLAGS) src/tetra-gnomon-anim.c -lm -o /tmp/tetra-gnomon-anim && /tmp/tetra-gnomon-anim
 
 # 3. Verify all Node.js codecs, combinators, gates, and punch-card compilers
 test-js:
