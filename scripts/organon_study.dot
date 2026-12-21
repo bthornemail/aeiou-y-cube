@@ -1,0 +1,80 @@
+digraph organon_study {
+  rankdir=TB;
+  fontname="Georgia";
+  fontsize=12;
+  pad=0.4;
+  nodesep=0.55;
+  ranksep=0.75;
+  node [shape=box, style="rounded,filled", fontname="Georgia", fontsize=10, color="#3A3A3A"];
+  edge [fontname="Georgia", fontsize=9, color="#555555"];
+
+  subgraph cluster_basis {
+    label="Cube Basis (Discover Module Seed)";
+    style="rounded,dashed";
+    color="#777777";
+    fillcolor="#F7F5F0";
+
+    seed   [label="Seed 0x1681\nInvariant hinge (41^2)", fillcolor="#EFECE4"];
+    kernel [label="Kernel K16 (0x001D)\n8-step return cycle", fillcolor="#EFECE4"];
+    polar  [label="AEIO{Y|U} / CUBE\nY (lazy) <-> U/Z (greedy)", fillcolor="#EFECE4"];
+    seed -> kernel [label="step"];
+    kernel -> polar [label="refract"];
+  }
+
+  subgraph cluster_organon {
+    label="Six Faces, Six Books of Aristotle's Organon";
+    style="rounded";
+    color="#4A5568";
+    fillcolor="#FAFAFA";
+
+    U [label="[U] Categories\n(Kategoriai)\n10 modes of naming:\nsubstance, quantity, quality,\nrelation, place, time, posture,\nhaving, acting, being acted on", fillcolor="#E6EEF8"];
+    L [label="[L] On Interpretation\n(Peri Hermeneias)\nNoun, verb, tense;\naffirmation, denial,\ncontradiction & modality", fillcolor="#E8F3EA"];
+    F [label="[F] Prior Analytics\n(Analytika Protera)\nSyllogistic figures,\nmiddle term (meson),\nvalid form apart from matter", fillcolor="#FFF7E0"];
+    R [label="[R] Posterior Analytics\n(Analytika Hystera)\nDemonstration, first principles,\nprior in nature vs. prior to us", fillcolor="#FBEAE5"];
+    B [label="[B] Topics\n(Topika)\nDialectic, shared places (topoi),\ndefinition, genus, property,\naccident", fillcolor="#F1EBF8"];
+    D [label="[D] Sophistical Refutations\n(Sophistikoi Elenchoi)\nEquivocation, amphiboly,\nshifts of sense across context", fillcolor="#ECEFF1"];
+
+    U -> L [label="terms enter speech"];
+    L -> F [label="statements form figures"];
+    F -> R [label="form meets first ground"];
+    R -> B [label="tested in dialogue"];
+    B -> D [label="guards against drift"];
+    D -> U [label="re-names cleanly", style=dashed];
+  }
+
+  subgraph cluster_causes {
+    label="Four Causes (Explanatory Refraction)";
+    style="rounded,dotted";
+    color="#8B6F47";
+    fillcolor="#FCF9F2";
+
+    c_mat  [label="Material\n(hyle)\nBreath, glyph, UTF-8 byte", fillcolor="#F5EFE2"];
+    c_form [label="Formal\n(eidos / morphe)\nRoot, affix order, ratio", fillcolor="#F5EFE2"];
+    c_eff  [label="Efficient\n(kinoun)\nSpeaker, turn, stroke", fillcolor="#F5EFE2"];
+    c_fin  [label="Final\n(telos)\nClarity between listeners", fillcolor="#F5EFE2"];
+  }
+
+  subgraph cluster_inheritance {
+    label="Linguistic & Literary Inheritance";
+    style="rounded,dashed";
+    color="#5F7A61";
+    fillcolor="#F4F8F4";
+
+    inh_lex  [label="Lexical Roots & Cognates\nConsonantal stems,\ncircumfixes, vowel shifts", fillcolor="#E4EFE5"];
+    inh_trad [label="Translation Lineage\nGreek -> Syriac / Arabic\n-> Latin -> vernaculars", fillcolor="#E4EFE5"];
+    inh_poet [label="Poetic & Literary Echo\nCadence, metaphor, parallel,\nrecurrent motif", fillcolor="#E4EFE5"];
+    inh_lex -> inh_trad [label="carried across scripts"];
+    inh_trad -> inh_poet [label="reshaped in verse & prose"];
+    inh_poet -> inh_lex [label="coins living usage", style=dashed];
+  }
+
+  polar -> U [label="opens naming"];
+  U -> c_mat;
+  F -> c_form;
+  L -> c_eff;
+  R -> c_fin;
+
+  c_form -> inh_lex [label="preserves pattern"];
+  B -> inh_trad [label="compares topoi"];
+  D -> inh_poet [label="hears double sense"];
+}
