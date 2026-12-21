@@ -1,0 +1,25 @@
+(* Wirth Syntax Notation (WSN) grammar for scripts/gardiner_cube.rc *)
+
+GARDINER_RC_FILE = [ SHEBANG ] { COMMENT } FACE_ASSIGN { FACE_ASSIGN } CROSS_EMIT .
+
+SHEBANG     = "#!/usr/bin/env rc" EOL .
+COMMENT     = "#" { PRINTABLE } EOL .
+
+FACE_ASSIGN = FACE_ID "=" "(" TOKEN { TOKEN } ")" EOL .
+FACE_ID     = "U" | "L" | "F" | "R" | "B" | "D" .
+
+TOKEN       = "'" GARDINER_CODE ":" GLYPH_OR_GLOSS "'" .
+GARDINER_CODE = CATEGORY_LEAD DIGIT { DIGIT } .
+CATEGORY_LEAD = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I"
+
+              | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R" | "S"
+              | "T" | "U" | "V" | "W" | "X" | "Y" | "Z" | "Aa" .
+GLYPH_OR_GLOSS = UTF8_SCALAR { UTF8_SCALAR } .
+
+CROSS_EMIT  = TOP_ROW MID_ROW BOT_ROW .
+TOP_ROW     = "echo '    [U' $U ']'" EOL .
+MID_ROW     = "echo '[L' $L '] [F' $F '] [R' $R '] [B' $B ']'" EOL .
+BOT_ROW     = "echo '    [D' $D ']'" EOL .
+
+DIGIT       = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" .
+EOL         = LF .
