@@ -40,6 +40,7 @@ test-js:
 	$(NODE) src/yz_combinator_bridge.mjs
 	$(NODE) src/punchcard_schlafli.mjs
 	$(NODE) src/trump_atomic_gate.mjs
+	$(NODE) src/page_barrier_invariant.mjs
 	$(NODE) src/gate.mjs > /tmp/aeiou_gate.vtt
 	@if [ -f src/modem_36.mjs ]; then $(NODE) src/modem_36.mjs; fi
 	@if [ -f src/buffer11_codec.mjs ]; then $(NODE) src/buffer11_codec.mjs; fi
