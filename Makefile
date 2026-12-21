@@ -42,8 +42,10 @@ test-scripts:
 	@chmod +x scripts/*.sh
 	@if [ -f scripts/tap_cross_ir.sh ]; then \
 		./scripts/tap_cross_ir.sh 3 1 > /tmp/aeiou_tap3.txt && \
-		diff -s /tmp/aeiou_tap3.txt <(tac /tmp/aeiou_tap3.txt | tac) && \
-		diff -s /tmp/aeiou_tap3.txt <(rev /tmp/aeiou_tap3.txt | rev) && \
+		tac /tmp/aeiou_tap3.txt | tac > /tmp/aeiou_tap3_v.txt && \
+		rev /tmp/aeiou_tap3.txt | rev > /tmp/aeiou_tap3_h.txt && \
+		diff -s /tmp/aeiou_tap3.txt /tmp/aeiou_tap3_v.txt && \
+		diff -s /tmp/aeiou_tap3.txt /tmp/aeiou_tap3_h.txt && \
 		echo "[OK] Tap-code tac/rev involutions verified"; \
 	fi
 
