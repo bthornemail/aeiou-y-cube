@@ -41,6 +41,7 @@ test-js:
 	$(NODE) src/punchcard_schlafli.mjs
 	$(NODE) src/trump_atomic_gate.mjs
 	$(NODE) src/page_barrier_invariant.mjs
+	$(NODE) src/keypad_magnitude_rig.mjs --self-test
 	$(NODE) src/vtt_ascii_extrude.mjs --self-test
 	$(NODE) src/polyglot_unicode_bridge.mjs --self-test
 	$(NODE) src/earth8_plugin.mjs --self-test
