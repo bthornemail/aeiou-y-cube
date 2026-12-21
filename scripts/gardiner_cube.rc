@@ -1,0 +1,14 @@
+#!/usr/bin/env rc
+# Plan 9 rc counterpart: Gardiner's Sign List across the 6 Dali-Cross faces.
+# In Plan 9 (plan9port or 9front), run: rc scripts/gardiner_cube.rc
+
+U = ('A1:𓀀' 'B1:𓁐' 'D4:𓁹')
+L = ('E1:𓃒' 'G1:𓄿' 'I10:𓆓')
+F = ('M17:𓇋' 'N5:𓇳' 'N35:𓈖')
+R = ('O1:𓉐' 'S34:𓋹' 'V1:𓍢')
+B = ('X1: bread' 'Y1:𓏛' 'Y3:𓏞')
+D = ('Z1:𓏤' 'Z2:𓏥' 'Aa1:𓐍')
+
+echo '    [U' $U ']'
+echo '[L' $L '] [F' $F '] [R' $R '] [B' $B ']'
+echo '    [D' $D ']'
