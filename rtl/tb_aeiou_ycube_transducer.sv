@@ -79,7 +79,7 @@ module tb_aeiou_ycube_transducer_sv;
 
         // Verify period-8 K16 and 4-round 270-degree closure
         #12 rst_n = 1'b1;
-        if (logic'(state_word) !== SEED_1681 || quad_idx !== Q_UU) begin
+        if (state_word !== SEED_1681 || quad_idx !== Q_UU) begin
             $fatal(1, "Reset mismatch: state=%h quad=%0d", state_word, quad_idx);
         end
 
@@ -92,7 +92,7 @@ module tb_aeiou_ycube_transducer_sv;
             end
         end
 
-        if (logic'(state_word) !== SEED_1681 || quad_idx !== Q_UU) begin
+        if (state_word !== SEED_1681 || quad_idx !== Q_UU) begin
             $fatal(1, "Period-8 closure failed: state=%h quad=%0d", state_word, quad_idx);
         end
 

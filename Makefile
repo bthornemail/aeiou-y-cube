@@ -9,7 +9,7 @@ CFLAGS := -O2 -Wall -Wextra -std=c11
 COQ_SRCS := $(wildcard coq/*.v)
 COQ_VOS  := $(COQ_SRCS:.v=.vo)
 
-.PHONY: all coq test-js test-c test-scripts test-ui check play anim node clean
+.PHONY: all coq test-js test-c test-scripts test-rtl test-ui check play anim node clean
 
 all: coq test-c
 
@@ -66,6 +66,15 @@ test-scripts:
 	fi
 
 # 5. Verify 3D UI instruments exist and HTTP server syntax is valid
+test-rtl:
+	@if command -v iverilog >/dev/null 2>&1; then \
+		iverilog -g2012 -Wall -o /tmp/tb_aeiou_sv rtl/aeiou_ycube_transducer.sv rtl/tb_aeiou_ycube_transducer.sv && vvp /tmp/tb_aeiou_sv; \
+	elif command -v verilator >/dev/null 2>&1; then \
+		verilator --binary --assert -Wno-fatal --top-module tb_aeiou_ycube_transducer_sv rtl/aeiou_ycube_transducer.sv rtl/tb_aeiou_ycube_transducer.sv -Mdir /tmp/obj_aeiou && /tmp/obj_aeiou/Vtb_aeiou_ycube_transducer_sv; \
+	else \
+		echo "[SKIP] Install iverilog or verilator to simulate rtl/aeiou_ycube_transducer.sv"; \
+	fi
+
 test-ui:
 	@test -f ui/aeiou_ycube.html
 	@test -f ui/circuit_cone.html
@@ -73,7 +82,7 @@ test-ui:
 	@echo "[OK] 3D AEIOU Y-CUBE & circuit_cone PiP instruments verified"
 
 # Run full verification suite
-check: coq test-c test-js test-scripts test-ui
+check: coq test-c test-js test-scripts test-rtl test-ui
 	@echo "====================================================="
 	@echo " ALL AEIOU Y-CUBE PROOFS, CODECS & UI CHECKS PASSED  "
 	@echo "====================================================="

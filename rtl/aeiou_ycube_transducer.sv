@@ -151,10 +151,71 @@ module aeiou_ycube_transducer_sv
     end
 
 `ifndef SYNTHESIS
-    property p_quad_four_round_closure;
-        @(posedge clk) disable iff (!rst_n)
-        step_en[*4] |=> (quad_idx == $past(quad_idx, 4));
-    endproperty
-    assert property (p_quad_four_round_closure);
+    logic [1:0] quad_hist0, quad_hist1, quad_hist2, quad_hist3;
+    logic [3:0] en_hist;
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            quad_hist0 <= Q_UU;
+            quad_hist1 <= Q_UU;
+            quad_hist2 <= Q_UU;
+            quad_hist3 <= Q_UU;
+            en_hist    <= 4'b0000;
+        end else begin
+            quad_hist0 <= quad_idx;
+            quad_hist1 <= quad_hist0;
+            quad_hist2 <= quad_hist1;
+            quad_hist3 <= quad_hist2;
+            en_hist    <= {en_hist[2:0], step_en};
+            if (en_hist == 4'b1111 && quad_idx !== quad_hist3) begin
+                $fatal(1, "4-round 270 deg closure violated: quad=%0d prev4=%0d", quad_idx, quad_hist3);
+            end
+        end
+    end
 `endif
+endmodule
+
+// Top-level wrapper: 5T -> 6T -> 8T -> 10T (29T = 0x1D) drives strobe_in directly
+module aeiou_ycube_top_sv
+    import aeiou_ycube_pkg::*;
+#(
+    parameter int unsigned MID_STAGES = 2,
+    parameter logic [63:0] MID_MASK   = 64'h2
+) (
+    input  logic             clk,
+    input  logic             rst_n,
+    input  logic             step_en,
+    input  logic             in_a,
+    input  logic             in_b,
+    output transducer_word_t state_word,
+    output logic [15:0]      next_sid,
+    output quad_t            quad_idx,
+    output logic             s_bit,
+    output logic             audio_out,
+    output logic [15:0]      transistor_total,
+    output logic             chain_valid
+);
+    logic chain_strobe;
+
+    anchor_chain_wrap #(
+        .MID_STAGES(MID_STAGES),
+        .MID_MASK(MID_MASK)
+    ) u_anchor_chain (
+        .in_a(in_a),
+        .in_b(in_b),
+        .out_y(chain_strobe),
+        .transistor_total(transistor_total),
+        .chain_valid(chain_valid)
+    );
+
+    aeiou_ycube_transducer_sv u_core (
+        .clk(clk),
+        .rst_n(rst_n),
+        .step_en(step_en),
+        .strobe_in(chain_strobe),
+        .state_word(state_word),
+        .next_sid(next_sid),
+        .quad_idx(quad_idx),
+        .s_bit(s_bit),
+        .audio_out(audio_out)
+    );
 endmodule
