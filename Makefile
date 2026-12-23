@@ -41,6 +41,7 @@ test-js:
 	$(NODE) src/punchcard_schlafli.mjs
 	$(NODE) src/trump_atomic_gate.mjs
 	$(NODE) src/page_barrier_invariant.mjs
+	$(NODE) src/sheet_dali_net.mjs
 	$(NODE) src/config_triad.mjs
 	$(NODE) src/emoji18_directive_face.mjs
 	$(NODE) src/makefile_abc_dot.mjs
