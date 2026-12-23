@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AEIOU Y-Cube — Recursive SVG Zoom</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0b1020;
+      color: #e7dcc4;
+      font: 13px/1.4 ui-monospace, monospace;
+    }
+    #stage {
+      width: min(82vmin, 560px);
+      height: min(82vmin, 560px);
+      cursor: zoom-in;
+    }
+    #stage svg { width: 100%; height: 100%; display: block; }
+    #hud { margin-top: 10px; opacity: 0.85; text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="stage"></div>
+    <div id="hud">Click a nested frame to zoom in · Right-click or Esc to step out</div>
+  </main>
+  <script type="module">
+    const stage = document.getElementById('stage');
+    const hud = document.getElementById('hud');
+    const svgText = await fetch('../docs/recursive_block_canvas.svg').then((r) => r.text());
+    stage.innerHTML = svgText;
+
+    const root = stage.querySelector('svg');
+    const stack = new Array({ x: 0, y: 0, w: 320, h: 320, label: 'root (0..251)' });
+
+    function applyView() {
+      const top = stack.at(-1);
+      root.setAttribute('viewBox', `${top.x} ${top.y} ${top.w} ${top.h}`);
+      const spanRatio = (top.w / 320).toFixed(4);
+      const localGain = (320 / top.w).toFixed(4);
+      hud.textContent = `depth=${stack.length - 1} · ${top.label} · dOuter=${spanRatio} · dInner=${localGain}x (dOuter * dInner = 1)`;
+    }
+
+    root.addEventListener('click', (e) => {
+      const target = e.target.closest('svg[data-round]');
+      if (!target) return;
+      const cur = stack.at(-1);
+      const inset = 14 * (cur.w / 320);
+      const nextW = Math.max(24, cur.w - inset * 2);
+      const nextH = Math.max(24, cur.h - inset * 2);
+      stack.push({
+        x: cur.x + inset,
+        y: cur.y + inset,
+        w: nextW,
+        h: nextH,
+        label: `round=${target.dataset.round} superset=${target.dataset.superset} domino=${target.dataset.domino}`
+      });
+      applyView();
+    });
+
+    function stepOut(e) {
+      if (e) e.preventDefault();
+      if (stack.length > 1) {
+        stack.pop();
+        applyView();
+      }
+    }
+
+    root.addEventListener('contextmenu', stepOut);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') stepOut();
+    });
+
+    applyView();
+  </script>
+</body>
+</html>
