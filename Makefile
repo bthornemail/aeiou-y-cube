@@ -9,7 +9,7 @@ CFLAGS := -O2 -Wall -Wextra -std=c11
 COQ_SRCS := $(wildcard coq/*.v)
 COQ_VOS  := $(COQ_SRCS:.v=.vo)
 
-.PHONY: all coq test-js test-c test-scripts test-rtl test-ui check play anim node clean
+.PHONY: all coq test-js test-c test-scripts test-rtl test-multiformats test-ui check play anim node clean
 
 all: coq test-c
 
@@ -75,6 +75,9 @@ test-rtl:
 		echo "[SKIP] Install iverilog or verilator to simulate rtl/aeiou_ycube_transducer.sv"; \
 	fi
 
+test-multiformats:
+	$(NODE) src/multiformats_suite_check.mjs
+
 test-ui:
 	@test -f ui/aeiou_ycube.html
 	@test -f ui/circuit_cone.html
@@ -82,7 +85,7 @@ test-ui:
 	@echo "[OK] 3D AEIOU Y-CUBE & circuit_cone PiP instruments verified"
 
 # Run full verification suite
-check: coq test-c test-js test-scripts test-rtl test-ui
+check: coq test-c test-js test-scripts test-rtl test-multiformats test-ui
 	@echo "====================================================="
 	@echo " ALL AEIOU Y-CUBE PROOFS, CODECS & UI CHECKS PASSED  "
 	@echo "====================================================="
