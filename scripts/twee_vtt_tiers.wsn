@@ -1,0 +1,35 @@
+SYNTAX         = { PRODUCTION } .
+PRODUCTION     = IDENTIFIER "=" EXPRESSION "." .
+EXPRESSION     = TERM { "|" TERM } .
+TERM           = FACTOR { FACTOR } .
+FACTOR         = IDENTIFIER
+               | LITERAL
+               | HORIZON_OPT
+               | MID_GROUP
+               | POLE_REPEAT .
+
+HORIZON_OPT    = "[" EXPRESSION "]" .
+MID_GROUP      = "(" EXPRESSION ")" .
+POLE_REPEAT    = "{" EXPRESSION "}" .
+
+IDENTIFIER     = letter { letter } .
+LITERAL        = """" character { character } """" .
+
+BRAILLE_BRIDGE = "⠸⠸⡕⠫⠰⠱⠰⠲⠱⠳⠱⠱⠲⡅⠱⠶⠸⠱⠰⠰⠰⠰⠰⠰⠰⠰⠸⠸" .
+WRAP_88_28     = "88" FULL_24 "88" .
+FULL_24        = "U+0" HEX HEX HEX HEX HEX HEX "1681" DEC8 .
+PRE_ROLLOVER   = "9999168099999999" .
+POST_ROLLOVER  = "0000168100000000" .
+
+PASSAGE        = "::" PASSAGE_NAME [ TAG_BLOCK ] [ META_JSON ] EOL { VTT_CUE } .
+TAG_BLOCK      = "[" TAG { TAG } "]" .
+VTT_CUE        = CUE_TIME "-->" CUE_TIME EOL ( WRAP_88_28 | FULL_24 | PRE_ROLLOVER | POST_ROLLOVER ) EOL .
+
+letter         = upper-case | BRAILLE_BRIDGE | lower-case .
+upper-case     = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M"
+
+               | "N" | "O" | "P" | "Q" | "R" | "S" | "T" | "U" | "V" | "W" | "X" | "Y" | "Z" .
+lower-case     = "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m"
+
+               | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u" | "v" | "w" | "x" | "y" | "z" .
+digit          = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" .
