@@ -41,6 +41,9 @@ test-js:
 	$(NODE) src/punchcard_schlafli.mjs
 	$(NODE) src/trump_atomic_gate.mjs
 	$(NODE) src/page_barrier_invariant.mjs
+	$(NODE) src/config_triad.mjs
+	$(NODE) src/emoji18_directive_face.mjs
+	$(NODE) src/makefile_abc_dot.mjs
 	$(NODE) src/keypad_magnitude_rig.mjs --self-test
 	$(NODE) src/pythagorean_lattice.mjs --self-test
 	$(NODE) src/transistor_chain_gate.mjs

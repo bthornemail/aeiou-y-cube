@@ -1,0 +1,13 @@
+digraph make_abc_diff {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fontname="monospace", fontsize=9, fillcolor="#F7F5F0"];
+  start [label="START (0x1C = 28B)\n88U+010213112E16810000000088\n⠸⠸⡕⠫⠰⠱⠰⠲⠱⠳⠱⠱⠲⡅⠱⠶⠸⠱⠰⠰⠰⠰⠰⠰⠰⠰⠸⠸"];
+  page_A [label="ISO A (scale=1.0000) | a='1681' ('hell')\n88U+010213112E16812300000088\n⠸⠸⡕⠫⠰⠱⠰⠲⠱⠳⠱⠱⠲⡅⠱⠶⠸⠱⠲⠳⠰⠰⠰⠰⠰⠰⠸⠸\ndiff=2/28 bytes"];
+  start -> page_A [label="+2B"];
+  page_C [label="ISO C (scale=1.1892) | b='2345' ('o, w')\n88U+010213112E16812345670088\n⠸⠸⡕⠫⠰⠱⠰⠲⠱⠳⠱⠱⠲⡅⠱⠶⠸⠱⠲⠳⠴⠵⠶⠷⠰⠰⠸⠸\ndiff=4/28 bytes"];
+  page_A -> page_C [label="+4B"];
+  page_B [label="ISO B (scale=1.4142) | c='6789' ('orld')\n88U+010213112E16812345678988\n⠸⠸⡕⠫⠰⠱⠰⠲⠱⠳⠱⠱⠲⡅⠱⠶⠸⠱⠲⠳⠴⠵⠶⠷⠸⠹⠸⠸\ndiff=2/28 bytes"];
+  page_C -> page_B [label="+2B"];
+  dali [shape=note, fillcolor="#DCE7F6", label="    [Uu]\n[Ll][Ff][Rr][Bb]\n    [Dd]\n1681|2345|6789"];
+  page_B -> dali [label="close"];
+}
