@@ -1,18 +1,21 @@
-WEBVTT
-Kind: captions
-Language: en
+WEBVTT - AEIOU Y-Cube 3x3x3 Dali-Cross Walkthrough (30s/cue)
 
-00:00:00.500 --> 00:00:04.500
-[01/05] Minimal Quotient Kernel: K16(x) = rotl16(x,1) ^ rotl16(x,3) ^ rotr16(x,2) ^ 0x1D
+cue-01
+00:00:00.000 --> 00:00:30.000
+[01/05] tier=A lens=0 dot=(0,0) [horizon] ISO A box opens 100 domino slots (U+1F030..U+1F093); diagonal (0,0) highlighted as open nonce.
 
-00:00:04.500 --> 00:00:09.000
-[02/05] Machine-Checked Coq Verification: 8 theorems proven in parity_organ_proof.v
+cue-02
+00:00:30.000 --> 00:01:00.000
+[02/05] tier=C lens=+1 dot=(2,5) (mid) Lens +1 steps ray off diagonal; selection pins dot (2,5) collapsing cube, domino, 12-card, and sphere.
 
-00:00:09.000 --> 00:00:14.000
-[03/05] In-Stream Base-36 (/[A-Z0-9]/g, W=36) + K16 Algorithmic Modem
+cue-03
+00:01:00.000 --> 00:01:30.000
+[03/05] tier=B lens=-1 dot=(7,7) {pole} Lens -1 returns to diagonal (7,7); unselected diagonal stays lit as open nonce.
 
-00:00:14.000 --> 00:00:19.500
-[04/05] Atomic POSIX CAS Round-Trip (A4 -> C4 -> B4 -> C4 -> A4 + Idempotent Lock)
+cue-04
+00:01:30.000 --> 00:02:00.000
+[04/05] tier=A lens=+1 dot=(11,4) [horizon] Selection pins dot (11,4) onto Ff center square inside the ⌘ corner-loop shadow.
 
-00:00:19.500 --> 00:00:25.000
-[05/05] HTTP/1.1 404 Agent Negotiation & Live SVG 1.1 Multi-Cross Rendering
+cue-05
+00:02:00.000 --> 00:02:30.000
+[05/05] tier=B lens=0 dot=(15,15) {pole} Snapshot exception DaliCrossHeaderSnapshot emits 3x3x3 header SVG for demo page catch block.

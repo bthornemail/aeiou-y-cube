@@ -1,0 +1,11 @@
+# Arbitrary-length Compose sequences: 3 active (?) vs 6 masked (~) per 9-slot axis
+# Uses literal tag names (H_HORIZON, L_MID, S_POLE) so libX11 does not expand %H/%L/%S
+
+<Multi_key> <H> <1> <2> <3> : "⠱⠶⠸⠱⠰⠰⠰⠰⠰⠰⠰⠰" # Horizon (12B): 168100000000
+<Multi_key> <L> <1> <2> <3> : "⠰⠱⠰⠲⠱⠳⠱⠱⠲⡅⠱⠶⠸⠱⠰⠰⠰⠰⠰⠰⠰⠰" # Mid (22B): 010213112E168100000000
+<Multi_key> <S> <1> <2> <3> : "⠸⠸⡕⠫⠰⠱⠰⠲⠱⠳⠱⠱⠲⡅⠱⠶⠸⠱⠰⠰⠰⠰⠰⠰⠰⠰⠸⠸" # Pole (28B): 88U+010213112E16810000000088
+
+# Role axis (? selects 3 active, ~ masks the complementary 6 of 9)
+<Multi_key> <r> <KP_1> <KP_2> <KP_3> : "[ROLE]?0,1,2~3,4,5,6,7,8"
+<Multi_key> <b> <KP_1> <KP_2> <KP_3> : "[BASE]?0,1,2~3,4,5,6,7,8"
+<Multi_key> <a> <KP_1> <KP_2> <KP_3> : "[ACCESS]?0,1,2~3,4,5,6,7,8"
